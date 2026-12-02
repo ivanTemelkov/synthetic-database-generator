@@ -8,6 +8,45 @@ Before code changes, restate the goal and assumptions in 3–5 lines, identify a
 
 Read `CODING-STYLE.md`. The owner-approved platform baseline is C#, net11.0, SDK 11.0.100 and explicitly pinned C# 15; nullable, warnings as errors and Runtime Async remain required. ADR-001 records that approval and the remaining deterministic synthetic-GUID exception and license decisions. Do not install missing software, change system configuration, download tools, or bypass missing permissions autonomously. Stop and request the needed assistance.
 
+## Project-local .NET skills
+
+Portable skills from [dotnet/skills](https://github.com/dotnet/skills) are installed
+in `.agents/skills/<skill-name>/SKILL.md`, including supporting references and
+scripts, for these eight upstream plugin groups:
+
+- `dotnet`
+- `dotnet11`
+- `dotnet-advanced`
+- `dotnet-data`
+- `dotnet-test`
+- `dotnet-msbuild`
+- `dotnet-nuget`
+- `dotnet-diag`
+
+This project-local skill installation does not register native plugins, enable
+MCP servers, install LSP services, or load host-specific custom agents or hooks.
+
+Before relevant .NET work, inspect installed skill descriptions and read the
+narrowest applicable `SKILL.md`; load supporting references only as needed.
+`csharp-expert` provides routing guidance when the specialist is unclear. A
+reference to an uninstalled specialist or tool does not authorize installing it.
+
+These skills supplement this file, `CODING-STYLE.md`, requirements and approved
+ADRs. Preserve the net11.0 / SDK 11.0.100 / C# 15 baseline, Dapper data access,
+xUnit/property-test plans, local naming and deterministic synthetic-GUID policy.
+EF Core, MSTest and other out-of-scope examples do not change project choices.
+
+Skill instructions do not authorize implementation, software/tool downloads,
+SDK setup, system configuration changes, external services, telemetry, uploads,
+source-data access or execution of bundled scripts. Obtain the authorization
+required by existing project rules before those actions. The v1 product
+exclusion of plugins/MCP remains in force; these are development guidance only.
+
+`.agents/dotnet-skills.json` records the pinned upstream revision and complete
+plugin-to-skill inventory. `.agents/dotnet-skills-LICENSE.txt` preserves the
+upstream MIT license. Update skills only on explicit owner request, reviewing
+upstream changes and preserving UTF-8 / CRLF repository conventions.
+
 ## Security boundaries
 
 - Use synthetic fixtures only. Never connect to production or use client data to develop/test.

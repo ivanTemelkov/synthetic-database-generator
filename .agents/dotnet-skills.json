@@ -1,0 +1,116 @@
+{
+  "repository": "https://github.com/dotnet/skills",
+  "revision": "13a5df613b34c0fa1be671146466732c601adaf8",
+  "installedOn": "2026-12-02",
+  "scope": "project",
+  "installation": "Portable skills only; no MCP, LSP, hooks or host-specific agents enabled.",
+  "plugins": [
+    {
+      "name": "dotnet",
+      "skills": [
+        "csharp-expert",
+        "csharp-refactoring",
+        "dotnet-breaking-changes",
+        "msbuild",
+        "setup-local-sdk"
+      ]
+    },
+    {
+      "name": "dotnet11",
+      "skills": [
+        "process-api-net11",
+        "system-text-json-net11"
+      ]
+    },
+    {
+      "name": "dotnet-advanced",
+      "skills": [
+        "csharp-scripts",
+        "dotnet-pinvoke",
+        "nuget-trusted-publishing",
+        "vectorization"
+      ]
+    },
+    {
+      "name": "dotnet-data",
+      "skills": [
+        "create-datadriven-aspnetcore",
+        "optimizing-ef-core-queries"
+      ]
+    },
+    {
+      "name": "dotnet-test",
+      "skills": [
+        "assertion-quality",
+        "code-testing-agent",
+        "code-testing-extensions",
+        "code-testing",
+        "coverage-analysis",
+        "crap-score",
+        "detect-static-dependencies",
+        "filter-syntax",
+        "find-untested-sources",
+        "generate-testability-wrappers",
+        "grade-tests",
+        "migrate-static-to-wrapper",
+        "mtp-hot-reload",
+        "platform-detection",
+        "run-tests",
+        "scaffold-dotnet-test-project",
+        "test-analysis-extensions",
+        "test-anti-patterns",
+        "test-gap-analysis",
+        "test-smell-detection",
+        "test-tagging",
+        "test-value-evidence",
+        "testability-obstacle",
+        "writing-mstest-tests"
+      ]
+    },
+    {
+      "name": "dotnet-msbuild",
+      "skills": [
+        "binlog-failure-analysis",
+        "binlog-generation",
+        "build-parallelism",
+        "build-perf-baseline",
+        "build-perf-diagnostics",
+        "check-bin-obj-clash",
+        "copy-to-output-directory",
+        "directory-build-organization",
+        "eliminate-redundant-restores",
+        "eval-performance",
+        "extension-points",
+        "find-repeated-work-within-one-build",
+        "including-generated-files",
+        "incremental-build",
+        "item-management",
+        "msbuild-antipatterns",
+        "msbuild-modernization",
+        "property-patterns",
+        "resolve-project-references",
+        "target-authoring",
+        "troubleshoot-binlog-mcp"
+      ]
+    },
+    {
+      "name": "dotnet-nuget",
+      "skills": [
+        "convert-to-cpm"
+      ]
+    },
+    {
+      "name": "dotnet-diag",
+      "skills": [
+        "analyzing-dotnet-performance",
+        "android-tombstone-symbolication",
+        "apple-crash-symbolication",
+        "clr-activation-debugging",
+        "dotnet-trace-collect",
+        "dump-collect",
+        "microbenchmarking"
+      ]
+    }
+  ],
+  "localChanges": "Repository text normalized to UTF-8, CRLF and a final newline; no functional edits."
+}
