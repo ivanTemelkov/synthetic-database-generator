@@ -48,13 +48,14 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-Wire existing reusable operations rather than duplicate logic. Default-enabled failed profiling is a visible error, no hidden fixed-count fallback. generate never accepts source credentials. inspect-database reads only. validate can add online nonmutating checks; offline plan never authorizes a stale destination. Add versioned report schemas where missing.
+Wire existing reusable operations rather than duplicate logic. Default-enabled failed profiling is a visible error, no hidden fixed-count fallback. build accepts one read-only source connection for extraction and profiling; extraction remains metadata-only even when SELECT is granted. build --no-profile and standalone extract work without application SELECT; denied enabled profiling still fails explicitly. Reject write/EXECUTE/ownership/impersonation/control source capabilities. generate never accepts source credentials. inspect-database reads only. validate can add online nonmutating checks; offline plan never authorizes a stale destination. Add versioned report schemas where missing.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
 ## Required tests
 
 - [ ] **T035.PipelineContracts**: build profiles by default, --no-profile skips explicitly; standalone extract never profiles; build stops at config review.
+- [ ] **T035.SharedSourceAccount**: one stdin-supplied read-only metadata/authorized-SELECT account completes build without a second credential input; extraction issues no application-row query. Metadata-only input succeeds with --no-profile and fails enabled profiling explicitly; unsafe source privileges and credential leakage refuse.
 - [ ] **T035.MachineInterface**: --json stdout stable, stderr progress, codes0/2/3/4/5/6/7/130 correct and no secrets.
 - [ ] **T035.Options**: explicit input/output paths, dryrun/help/cancellation work; no --force/--resume/append/replacement paths.
 
@@ -63,6 +64,7 @@ Place tests under namespace `SyntheticDb.Tests.T035` (or matching IntegrationTes
 ## Acceptance criteria
 
 - [ ] build profiles by default, --no-profile skips explicitly; standalone extract never profiles; build stops at config review; record the observed evidence.
+- [ ] one read-only source account completes both stages; metadata-only/no-profile and denied/unsafe privilege cases match T035.SharedSourceAccount, with no row queries during extraction or credential leakage.
 - [ ] --json stdout stable, stderr progress, codes0/2/3/4/5/6/7/130 correct and no secrets; record the observed evidence.
 - [ ] explicit input/output paths, dryrun/help/cancellation work; no --force/--resume/append/replacement paths; record the observed evidence.
 

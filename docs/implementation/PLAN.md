@@ -50,7 +50,7 @@ Eight milestones, 42 tasks. Relative effort S/M indicates implementation uncerta
 | M6 Validation/resilience/platform evidence | 033–038 | Final integrity, failure/cancellation, complete CLI, adversarial/resource/platform evidence |
 | M7 Distribution readiness | 039–042 | Local/CI quality, public API/version policy, packages/licenses/installation and operator review; no publish |
 
-Recommended execution is task number order, which is topological. Independent branches (privacy018 after005; expression022 after005; index027 after025) can be scheduled earlier only when explicitly authorized and all security/dependency gates hold. A task may not use unimplemented later capabilities: early slices must reject them explicitly.
+Recommended execution is task number order, which is topological. Independent branches (privacy018 after005; expression022 after005; index027 after025) can be scheduled earlier only when explicitly authorized and all security/dependency gates hold. A task may not use unimplemented later capabilities: early slices must reject them explicitly. Owner-approved verification split: task038 tests built CLI/library platform behavior; task041 tests package installation/consumption/execution across supported platform cells after task040. Package compatibility remains a release gate without introducing a reverse dependency.
 
 ## Task index
 
@@ -96,7 +96,7 @@ Recommended execution is task number order, which is topological. Independent br
 | TASK-038: Validate supported client and database platform cells | M6 | Windows/Linux/macOS clients and SQL2022/2025 cells have explicit actual test evidence or an unclaimed status. | TASK-001, TASK-033, TASK-035, TASK-036 | R02,R32,R41,R45,R51 | M | [Details](tasks/TASK-038.md) |
 | TASK-039: Automate locally reproducible quality gates and CI | M7 | Local commands and proposed GitHub Actions enforce build/style/tests/dependency/secrets/architecture gates consistently. | TASK-002, TASK-035, TASK-036, TASK-038 | R03,R38,R45 | M | [Details](tasks/TASK-039.md) |
 | TASK-040: Stabilize public library API and semantic versions | M7 | Reusable libraries and global/local tool share one explicit semantic version and documented minimal public surface. | TASK-035, TASK-039 | R46 | M | [Details](tasks/TASK-040.md) |
-| TASK-041: Verify packages, licenses and private-feed installation | M7 | Generated packages install and execute in isolated global/local/private-feed scenarios with audited license/advisory graph. | TASK-038, TASK-039, TASK-040 | R38,R39,R42,R45,R46,R51 | M | [Details](tasks/TASK-041.md) |
+| TASK-041: Verify packages, licenses and private-feed installation | M7 | Generated packages install and execute across supported platform cells in isolated global/local/private-feed scenarios with audited license/advisory graph. | TASK-038, TASK-039, TASK-040 | R02,R38,R39,R42,R45,R46,R51 | M | [Details](tasks/TASK-041.md) |
 | TASK-042: Verify v1 acceptance and finalize operator documentation | M7 | Owner receives a traceable release candidate report matching actual support, behavior and evidence; no publication occurs. | TASK-037, TASK-038, TASK-039, TASK-041 | R01,R31,R32,R33,R35,R36,R39,R46,R47,R48,R49,R50,R52,R53 | M | [Details](tasks/TASK-042.md) |
 
 ## Dependency graph
@@ -237,7 +237,7 @@ Documentation/research-only tasks001/042 use evidence review rather than artific
 
 ## Decisions and gates
 
-[ADR001](../adr/ADR-001.md): platform/style/license conflict; [ADR002](../adr/ADR-002.md): extraction stack; [ADR003](../adr/ADR-003.md): lifecycle; [ADR004](../adr/ADR-004.md): profiling; [ADR005](../adr/ADR-005.md): expressions; [ADR006](../adr/ADR-006.md): seeds/spill; [ADR007](../adr/ADR-007.md): boundaries/artifacts; [ADR008](../adr/ADR-008.md): native behavior/scripts. All are Proposed. Investigations001/003/022/032 produce evidence and can block dependent implementation; they are not permission to remove mandatory requirements. Full risk/approval list: [RISKS](../RISKS.md).
+[ADR001](../adr/ADR-001.md): platform/style/license conflict; [ADR002](../adr/ADR-002.md): extraction stack; [ADR003](../adr/ADR-003.md): lifecycle; [ADR004](../adr/ADR-004.md): profiling; [ADR005](../adr/ADR-005.md): expressions; [ADR006](../adr/ADR-006.md): seeds/spill; [ADR007](../adr/ADR-007.md): boundaries/artifacts; [ADR008](../adr/ADR-008.md): native behavior/scripts. ADRs001/004/008 contain scoped owner-accepted resolutions; their remaining proposals and all other ADRs are still gated. The package and implementation tasks are not approved as a whole. See [owner decision record](REVIEW.md). Investigations001/003/022/032 produce evidence and can block dependent implementation; they are not permission to remove mandatory requirements. Full risk/approval list: [RISKS](../RISKS.md).
 
 ## Validation and traceability
 

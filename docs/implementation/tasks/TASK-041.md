@@ -12,7 +12,7 @@ This is one increment in the proposed [master plan](../PLAN.md). Read [architect
 
 ## Related requirements
 
-[R38](../../REQUIREMENTS.md), [R39](../../REQUIREMENTS.md), [R42](../../REQUIREMENTS.md), [R45](../../REQUIREMENTS.md), [R46](../../REQUIREMENTS.md), [R51](../../REQUIREMENTS.md). Their full subclauses apply, including security and version1 exclusions.
+[R02](../../REQUIREMENTS.md), [R38](../../REQUIREMENTS.md), [R39](../../REQUIREMENTS.md), [R42](../../REQUIREMENTS.md), [R45](../../REQUIREMENTS.md), [R46](../../REQUIREMENTS.md), [R51](../../REQUIREMENTS.md). Their full subclauses apply, including security and version1 exclusions.
 
 ## Dependencies
 
@@ -22,7 +22,7 @@ Dependencies must be Completed with evidence. Planning package approval is a pre
 
 ## Scope
 
-Pack locally only; no publication/global developer profile changes. Test real global installation in a disposable profile/container only when authorized.
+Pack locally only; no publication/global developer profile changes. After task040, test package installation and execution across the supported OS/CPU and applicable authentication/TLS/SQL cells from task038; missing package-platform evidence blocks release. Test real global installation in a disposable profile/container only when authorized.
 
 ## Out of scope
 
@@ -48,7 +48,7 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-Pack locally only; no publication/global developer profile changes. Test real global installation in a disposable profile/container only when authorized. A directory source is a useful local-feed test but is not proof of authenticated private-feed support. Missing feed/infrastructure/license approval is a release blocker. Re-audit actual package contents including native runtime assets.
+Pack locally only; no publication/global developer profile changes. After task040, test package installation and execution across the supported OS/CPU and applicable authentication/TLS/SQL cells from task038; missing package-platform evidence blocks release. Test real global installation in a disposable profile/container only when authorized. A directory source is a useful local-feed test but is not proof of authenticated private-feed support. Missing feed/infrastructure/license approval is a release blocker. Re-audit actual package contents including native runtime assets.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
@@ -56,6 +56,7 @@ Use only the deliverable files listed below and narrowly necessary companion imm
 
 - [ ] **T041.PackageInstall**: local manifest and isolated tool-path global-equivalent installation run --help/version/offline workflow.
 - [ ] **T041.PrivateFeed**: authenticated operator-provisioned private feed or isolated NuGet service verifies restore/install without persisting secrets.
+- [ ] **T041.PackagePlatformCells**: after task040, library consumers and installed CLI packages execute representative workflows across supported Windows/Linux/macOS OS/CPU cells and applicable authentication/TLS/SQL combinations established in task038. Record exact per-cell evidence; no inference from built-binary tests or package TFMs.
 - [ ] **T041.DistributionGate**: exact direct/transitive licenses/notices/SBOM/advisory results and package validation pass before release recommendation.
 
 Place tests under namespace `SyntheticDb.Tests.T041` (or matching IntegrationTests/CliTests namespace) so the focused command is executable. For properties, retain failing seeds; for SQL semantics, run both engines. Each regression has concrete input and expected output/refusal as stated above.
@@ -64,6 +65,7 @@ Place tests under namespace `SyntheticDb.Tests.T041` (or matching IntegrationTes
 
 - [ ] local manifest and isolated tool-path global-equivalent installation run --help/version/offline workflow; record the observed evidence.
 - [ ] authenticated operator-provisioned private feed or isolated NuGet service verifies restore/install without persisting secrets; record the observed evidence.
+- [ ] supported package-platform cells have actual installation/consumer/execution evidence after task040; missing cells block release and remain unclaimed.
 - [ ] exact direct/transitive licenses/notices/SBOM/advisory results and package validation pass before release recommendation; record the observed evidence.
 
 ## Definition of done
@@ -85,6 +87,7 @@ Expected: every selected test passes with a nonzero executed test count; build s
 
 - Create/modify `tests/SyntheticDb.CliTests/T041/PackageSmokeTests.cs`.
 - Update/create `docs/DEPENDENCIES.md`.
+- Update `docs/SUPPORT-MATRIX.md` with package installation/execution evidence separately from task038's built-application results.
 - Update/create `docs/implementation/evidence/TASK-041.md`.
 - Create/modify `src/SyntheticDb.Cli/SyntheticDb.Cli.csproj`.
 

@@ -4,7 +4,7 @@ Researched 2026-12-02 against primary sources. Documentation evidence is not run
 
 ## Platform
 
-Microsoft's [download page](https://dotnet.microsoft.com/en-us/download) lists SDK 11.0.100. Propose `global.json` with version `11.0.100`, `rollForward: disable`, `allowPrerelease: false`; pin C# 15 rather than `latest`. [C# 15 documentation](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15) identifies it as the net11.0 default and documents union types. Use unions for meaningful exclusive outcomes only; keep artifact discriminators stable independently of CLR syntax. No preview language setting is needed for this proposed scope.
+Microsoft's [download page](https://dotnet.microsoft.com/en-us/download) lists SDK 11.0.100. The owner-approved target is `global.json` with version `11.0.100`, `rollForward: disable`, `allowPrerelease: false`; pin C# 15 rather than `latest`. [C# 15 documentation](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15) identifies it as the net11.0 default and documents union types. Use unions for meaningful exclusive outcomes only; keep artifact discriminators stable independently of CLR syntax. No preview language setting is needed for this proposed scope.
 
 [Runtime documentation](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime) and the [GA announcement](https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/) confirm Runtime Async remains preview and uses `<Features>runtime-async=on</Features>` for net11.0 without EnablePreviewFeatures. Preserve existing flags using `<Features>$(Features);runtime-async=on</Features>`. Do not use old environment switches. Task 001 must test cancellation, exception flow, async iterators, disposal, execution context and selected driver/dependency behavior under this setting. GA SDK availability does not imply feature stability or universal runtime support.
 
@@ -26,6 +26,10 @@ Microsoft's [download page](https://dotnet.microsoft.com/en-us/download) lists S
 | SQL 2025 capabilities | [What's new in SQL Server 2025](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) | Inventory new native features and version/edition capabilities; supporting the engine does not imply supporting every feature. 003/032 |
 | Transport security | [SqlClient encryption](https://learn.microsoft.com/en-us/sql/connect/ado-net/encryption-and-certificate-validation) | Encrypted connection plus certificate validation; no trust-certificate fallback. Authentication/platform setup must be tested. 004/038 |
 | SQL containers | [Microsoft supported hosts](https://learn.microsoft.com/en-us/sql/linux/install-upgrade/setup?view=sql-server-ver16) | Supported SQL container hosts are Linux Intel/AMD x64; emulation is not vendor-supported. macOS Arm64 client testing uses authorized remote x64 SQL. 038 |
+
+## SQL script client processing
+
+The owner selected sqlcmd-only script execution; SSMS/arbitrary clients are outside v1. Microsoft's [sqlcmd commands](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-commands?view=sql-server-ver17) document client commands and batch processing, which are separate from T-SQL parsing. The [sqlcmd utility reference](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility?view=sql-server-ver17) documents `-x` to disable variable substitution, `-X1` to disable unsafe commands/startup/environment behavior with failure on a disabled command, and `-b` for SQL-error process exits. Encryption/certificate options differ by variant/version; task030 must record and test the exact invocation and supported client cells. These references justify the proposed controls, not a claim that a runner has been installed or tested. See CONTRACTS for command-safe serialization and parity requirements.
 
 ## Dependency recommendations
 

@@ -6,7 +6,7 @@ Build generic schema extraction and reproducible synthetic generation libraries 
 
 Before code changes, restate the goal and assumptions in 3–5 lines, identify affected files, risks and trade-offs, and challenge unnecessary complexity. Ask 1–3 focused questions only when a material decision is unresolved. Prefer small, reviewable changes; explain major edits and report non-trivial results.
 
-Read `CODING-STYLE.md`. Its .NET 10 baseline and unconditional UUIDv7 convention conflict with the new requirements; follow the approved resolutions recorded in ADR-001 before changing either. Intended platform: C#, net11.0, SDK 11.0.100, C# 15, nullable enabled, warnings as errors, Runtime Async enabled. Do not install missing software, change system configuration, download tools, or bypass missing permissions autonomously. Stop and request the needed assistance.
+Read `CODING-STYLE.md`. The owner-approved platform baseline is C#, net11.0, SDK 11.0.100 and explicitly pinned C# 15; nullable, warnings as errors and Runtime Async remain required. ADR-001 records that approval and the remaining deterministic synthetic-GUID exception and license decisions. Do not install missing software, change system configuration, download tools, or bypass missing permissions autonomously. Stop and request the needed assistance.
 
 ## Security boundaries
 

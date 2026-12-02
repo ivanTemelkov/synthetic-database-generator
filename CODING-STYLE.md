@@ -4,7 +4,9 @@ A practical guide for developers joining the codebase. It documents the conventi
 are **actually used** in the code today, so that new code reads like the code
 that is already there.
 
-Target platform: **.NET 11 / C# (latest language version)**. Nullable reference
+Target platform: **.NET 11 / C# 15**, with SDK **11.0.100** and an explicit
+`LangVersion` of `15.0` in the future build configuration. This baseline was
+approved by the owner on 2026-12-02; see `docs/adr/ADR-001.md`. Nullable reference
 types and (in the app) implicit usings are enabled. Static analysis runs through
 **SonarAnalyzer.CSharp**, so most of the rules below are also enforced by the
 build — keep your code warning-clean.

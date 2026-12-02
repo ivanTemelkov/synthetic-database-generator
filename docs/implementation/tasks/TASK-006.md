@@ -48,7 +48,7 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-Implement ISchemaExtractor.Extract per CONTRACTS with catalog queries via Dapper and pinned scripting tool. Initially block every unimplemented object family using full inventory, not filtering it out. In this first slice, block executable defaults/computed/modules before native publication; task007 supplies credential/security analysis before those objects can be exported. Persist schema/native/report through task005 and expose thin CLI. Separate metadata and profiling accounts. Query timeout/cancellation handled by task004.
+Implement ISchemaExtractor.Extract per CONTRACTS with catalog queries via Dapper and pinned scripting tool. Initially block every unimplemented object family using full inventory, not filtering it out. In this first slice, block executable defaults/computed/modules before native publication; task007 supplies credential/security analysis before those objects can be exported. Persist schema/native/report through task005 and expose thin CLI. Keep extraction/profiling permission requirements separate; a shared read-only source account is allowed. Extraction still needs no application SELECT and issues no application-row query. Query timeout/cancellation handled by task004.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
@@ -57,7 +57,7 @@ Use only the deliverable files listed below and narrowly necessary companion imm
 - [ ] **T006.TableRoundTrip**: lengths precision nullability collation ordered keys and native definitions match fixture.
 - [ ] **T006.InsufficientVisibility**: hidden/encrypted/uninspectable required definition produces blocking incomplete report.
 - [ ] **T006.NoRowTransfer**: synthetic row and identity/sequence last-value canaries absent; source schema/data unchanged.
-- [ ] **T006.SourcePrivilegeRefusal**: real SQL metadata-only principal succeeds; source principals with DML, schema ownership, CONTROL, impersonation or executable write paths are rejected before extraction queries. Profiler SELECT-only allowance is separately exercised in T019.
+- [ ] **T006.SourcePrivilegeRefusal**: real SQL metadata-only principal and otherwise read-only principal with authorized SELECT both succeed without application-row queries; source principals with DML, schema ownership, CONTROL, impersonation or executable write paths are rejected before extraction queries. Profiler SELECT allowance is exercised in T019; the shared-account build pipeline is exercised in T035.
 
 Place tests under namespace `SyntheticDb.Tests.T006` (or matching IntegrationTests/CliTests namespace) so the focused command is executable. For properties, retain failing seeds; for SQL semantics, run both engines. Each regression has concrete input and expected output/refusal as stated above.
 

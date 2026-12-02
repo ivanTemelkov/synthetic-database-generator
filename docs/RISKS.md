@@ -11,7 +11,7 @@ Status: Proposed assessment, 2026-12-02. Impact and uncertainty are qualitative 
 | K05 Create-only vs failed cleanup | High; creation cannot roll back | Keep/report new incomplete DB; no adoption/retry/drop; 010/034 | Manual cleanup consumes names/storage; crash outcomes unknown | R24–27; approve retained-db behavior |
 | K06 Cycles vs SQL constraints | High; nondeferrable FKs | SCCs, tuple preallocation and deferred FK creation WITH CHECK; 016/017 | Shared-key/CHECK/trigger infeasibility blocks | R18–21; approve deferred-FK design |
 | K07 Determinism vs generated values | Medium/high; defaults/triggers/temporal clocks | Freeze reference time, preallocate keys; separate logical values from server state; 011/029/031 | Physical/server timestamps are not reproducible | R21,R29; approve guarantee boundary |
-| K08 Scripts vs safety | High; caller controls execution | SQLCMD-compatible guarded root, single transaction, segment hashes; 030 | External edits, tooling/permission changes defeat controls | R23–25; approve runner contract |
+| K08 Scripts vs safety | High; caller controls execution | Owner-approved sqlcmd-only runner; substitution/unsafe-command controls, command-safe serialization, guarded root, single transaction, segment hashes; 030 | External edits, tooling/permission changes defeat controls | R23–25; sqlcmd-only boundary approved; exact runner evidence pending |
 | K09 Static SQL vs indirect/dynamic behavior | High; complete proof infeasible | Parse all modules, trace local dependencies, block unknown dynamic/external paths; 007/028 | Parser and threat signatures miss novel risks | R34–35; approve fail-closed policy |
 | K10 Generic provider vs native features | Medium; abstractions can grow | Structured engine model plus opaque native artifact/capabilities; 005/006 | Future providers may require contract evolution | R03,R06; approve project boundaries |
 | K11 Restricted expressions vs business flexibility | High; third-party default evaluator unsafe | AST-only typed allowlist, quotas, no arbitrary delegates; NCalc spike 022 | Some rules cannot be expressed | R13–14; approve grammar/library after spike |
@@ -21,18 +21,18 @@ Status: Proposed assessment, 2026-12-02. Impact and uncertainty are qualitative 
 | K15 Runtime Async vs compatibility | Medium/high; feature remains preview | SDK 11.0.100/C#15 documented, opt-in and cancellation/driver tests; 001 | Dependency/debugger behavior still requires evidence | R02,R38; approve preview adoption already mandated by idea |
 | K16 Strings vs credential exposure | High; shells/processes inspect args | stdin/no-echo, redaction, human-run source acquisition; 004 | Privileged host/dumps remain outside app guarantees | R31–33; approve input contract |
 | K17 OSS vs dependency licenses | High; repository license != package terms | Preserve LICENSE; transitive package-license/SBOM/notice gate 001/041 | License interpretation and changes need owner review | R38–39; confirm MIT intent |
-| K18 Default profile vs permissions/workload | High; large aggregates costly | Separate command/principal; default on build, explicit --no-profile; exclusion/query budgets; 018–020/035 | Read-only queries still lock/consume production resources | R07,R27; approve no-silent-fallback behavior |
+| K18 Default profile vs permissions/workload | High; large aggregates costly | Separate permission requirements; one read-only build source account approved; default on build, explicit --no-profile; exclusion/query budgets; 018–020/035 | Read-only queries still lock/consume production resources | R07,R27; approve no-silent-fallback behavior |
 
 ## Owner decisions before implementation
 
-The package can be reviewed as one concrete proposal. Acceptance should record:
+The package remains under review. The [owner decision record](implementation/REVIEW.md) accepts the platform pin, single read-only build source account, sqlcmd-only runner boundary and task 038/041 verification split. These scoped approvals do not accept the whole package or authorize implementation. Remaining acceptance should record:
 
 1. Minimal four-project architecture; SMO preferred subject to comparison spike, ScriptDom parser, SqlClient/Dapper for provider I/O, NCalc AST candidate, optional Bogus.
-2. .NET 11/C#15 supersedes the older coding-guide version; preview Runtime Async stays enabled as required. Deterministic synthetic GUIDs are an explicit UUIDv7-style exception.
+2. The owner approved net11.0, SDK 11.0.100 and explicit C# 15 pinning; the coding guide already targeted .NET 11 and now replaces `latest` with that pin. Preview Runtime Async stays enabled as required. The deterministic synthetic-GUID exception remains explicit and requires its own policy disposition.
 3. Existing MIT license intent, or an owner-directed future license change; no edit is made here.
 4. Failed newly created databases remain incomplete for manual cleanup; no automatic destructive exception.
-5. Profiling k/suppression defaults, unavailable-count behavior, source operational isolation and safe credential input.
-6. Bounded SQL feature/trigger/temporal scope and SQLCMD script execution contract. A spike may conclude a required feature must block; changing the agreed support target needs review.
+5. Profiling k/suppression defaults, unavailable-count behavior, source operational isolation and safe credential input. A single read-only build account is already approved; it does not waive source privilege checks.
+6. Bounded SQL feature/trigger/temporal scope and the remaining detailed SQLCMD script execution contract. A spike may conclude a required feature must block; changing the agreed support target needs review.
 
 No answers are needed to finish this planning package. Affected future tasks are gated until the relevant proposal is approved. Selecting a dependency package version or test infrastructure does not authorize installing software or accessing an external database.
 

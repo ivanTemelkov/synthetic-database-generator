@@ -22,7 +22,7 @@ Dependencies must be Completed with evidence. Planning package approval is a pre
 
 ## Scope
 
-Implement IStatisticalProfiler.Profile; separate source SELECT permissions from extraction. Controlled query templates, no user SQL.
+Implement IStatisticalProfiler.Profile; keep profiling SELECT permission requirements separate from extraction; the same read-only account may perform both operations. Controlled query templates, no user SQL.
 
 ## Out of scope
 
@@ -48,7 +48,7 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-Implement IStatisticalProfiler.Profile; separate source SELECT permissions from extraction. Controlled query templates, no user SQL. Do not wrap counts in a source transaction that causes unbounded blocking; document consistency/skew and reject unstable schema hash. Bound query time and metric count; a failed enabled profile command is not silent success.
+Implement IStatisticalProfiler.Profile; keep profiling SELECT permission requirements separate from extraction; the same read-only account may perform both operations. Controlled query templates, no user SQL. Do not wrap counts in a source transaction that causes unbounded blocking; document consistency/skew and reject unstable schema hash. Bound query time and metric count; a failed enabled profile command is not silent success.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
@@ -57,6 +57,7 @@ Use only the deliverable files listed below and narrowly necessary companion imm
 - [ ] **T019.AllowedMetrics**: synthetic large cohorts yield permitted counts/rates with schema/policy hashes.
 - [ ] **T019.DeniedAndSuppressed**: denied columns/tables, tiny/unique cohorts and timeouts produce distinct states without exporting exact hidden values.
 - [ ] **T019.ReadOnlyCanaries**: source before/after hashes identical; no key/text/secret canaries in client outputs/logs.
+- [ ] **T019.SourcePermissions**: the shared read-only metadata/authorized-SELECT account succeeds; metadata-only input fails enabled profiling explicitly; writable/EXECUTE/owner/control/impersonation-capable accounts refuse before profiling queries.
 
 Place tests under namespace `SyntheticDb.Tests.T019` (or matching IntegrationTests/CliTests namespace) so the focused command is executable. For properties, retain failing seeds; for SQL semantics, run both engines. Each regression has concrete input and expected output/refusal as stated above.
 
@@ -65,6 +66,7 @@ Place tests under namespace `SyntheticDb.Tests.T019` (or matching IntegrationTes
 - [ ] synthetic large cohorts yield permitted counts/rates with schema/policy hashes; record the observed evidence.
 - [ ] denied columns/tables, tiny/unique cohorts and timeouts produce distinct states without exporting exact hidden values; record the observed evidence.
 - [ ] source before/after hashes identical; no key/text/secret canaries in client outputs/logs; record the observed evidence.
+- [ ] shared read-only metadata/SELECT input succeeds; missing SELECT fails enabled profiling; unsafe source capabilities refuse before queries; record the observed evidence.
 
 ## Definition of done
 

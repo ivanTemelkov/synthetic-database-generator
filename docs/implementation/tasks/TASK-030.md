@@ -22,7 +22,7 @@ Dependencies must be Completed with evidence. Planning package approval is a pre
 
 ## Scope
 
-SQLCMD-compatible root uses :On Error exit, server/database/create-only guards and XACT_ABORT/TRY-CATCH. Segments have stable ordering/hashes and are not standalone scripts.
+Use only the documented, tested sqlcmd runner from CONTRACTS; SSMS/arbitrary clients are outside v1. Record exact supported variants/versions and invocation flags. The root uses :On Error exit, server/database/create-only guards and XACT_ABORT/TRY-CATCH. Segments have stable ordering/hashes and are not standalone scripts.
 
 ## Out of scope
 
@@ -48,7 +48,7 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-SQLCMD-compatible root uses :On Error exit, server/database/create-only guards and XACT_ABORT/TRY-CATCH. Segments have stable ordering/hashes and are not standalone scripts. Stream with size boundary at statement-safe point; never whole dataset in RAM. Atomic output publication and disk quota errors handled. External edits void guarantees; require authorized supported runner for tests.
+Use only the documented, tested sqlcmd runner from CONTRACTS; SSMS/arbitrary clients are outside v1. Record exact supported variants/versions and invocation flags. The root uses :On Error exit, server/database/create-only guards and XACT_ABORT/TRY-CATCH. Segments have stable ordering/hashes and are not standalone scripts. Stream with size boundary at statement-safe point; never whole dataset in RAM. Atomic output publication and disk quota errors handled. External edits or another invocation void guarantees; require an available authorized runner for tests and stop for missing infrastructure. Disable variable substitution (-x), unsafe commands/startup/environment behavior (-X1), and use nonzero SQL-error exits (-b), encrypted transport and certificate validation with version-appropriate documented options. Only generator-owned include/error-control directives and batch separators are allowed. Serialize multiline strings/identifiers without introducing client commands or GO boundaries; preserve literal substitution tokens. Reject required native SQL that cannot be represented safely without rewriting business logic. Scan every emitted file at both the SQLCMD and T-SQL processing boundaries; quoting alone is insufficient.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
@@ -57,6 +57,8 @@ Use only the deliverable files listed below and narrowly necessary companion imm
 - [ ] **T030.OutputParity**: direct and executed-script results match canonical logical values for same frozen plan.
 - [ ] **T030.LiteralSafety**: Unicode quotes/binary/decimal38/datetime/NULL/hostile identifiers serialize without injection or precision loss.
 - [ ] **T030.RunnerFailure**: existing target/wrong identity/missing segment/data failure stops without success; retained incomplete state reported.
+- [ ] **T030.ClientProcessing**: literal `$(NAME)`, Unicode/multiline values and hostile identifiers retain exact direct/script parity; command-like data cannot execute `:!!`, `:connect`, `:r` or GO, and unsafe native payload directives refuse before publication.
+- [ ] **T030.InvocationPolicy**: supported variant/version and exact flags are recorded; substitution/unsafe-command/startup controls, SQL-error exit status, TLS/certificate refusal and retained failure state are proved under that invocation.
 
 Place tests under namespace `SyntheticDb.Tests.T030` (or matching IntegrationTests/CliTests namespace) so the focused command is executable. For properties, retain failing seeds; for SQL semantics, run both engines. Each regression has concrete input and expected output/refusal as stated above.
 
@@ -65,6 +67,8 @@ Place tests under namespace `SyntheticDb.Tests.T030` (or matching IntegrationTes
 - [ ] direct and executed-script results match canonical logical values for same frozen plan; record the observed evidence.
 - [ ] Unicode quotes/binary/decimal38/datetime/NULL/hostile identifiers serialize without injection or precision loss; record the observed evidence.
 - [ ] existing target/wrong identity/missing segment/data failure stops without success; retained incomplete state reported; record the observed evidence.
+- [ ] substitution tokens and multiline/command-like data preserve exact values without client command execution; unsafe native payload directives refuse before publication.
+- [ ] document tested sqlcmd variants/versions and invocation per client platform; demonstrate required client controls, SQL-error exit status and TLS/certificate validation.
 
 ## Definition of done
 
@@ -87,6 +91,7 @@ Expected: every selected test passes with a nonzero executed test count; build s
 
 - Create/modify `src/SyntheticDb.SqlServer/Output/SqlScriptOutput.cs`.
 - Create/modify `src/SyntheticDb.SqlServer/Output/SqlLiteralWriter.cs`.
+- Update `docs/CONTRACTS.md`, `docs/TESTING.md` and `docs/SUPPORT-MATRIX.md` with tested sqlcmd variants/versions, exact secure invocation and script support cells.
 - Create/modify `tests/SyntheticDb.CliTests/T030/ScriptWorkflowTests.cs`.
 - Create `tests/SyntheticDb.IntegrationTests/T030/ScriptParityTests.cs` for typed-literal, direct/script parity and guarded-runner failure assertions on SQL2022/2025; this ensures the listed integration test filter executes tests.
 

@@ -22,7 +22,7 @@ Dependencies must be Completed with evidence. Planning package approval is a pre
 
 ## Scope
 
-No automatic OS/tools/container installs, architecture emulation or SQL Edge substitute. Use operator-provisioned x64 SQL for Arm64 client.
+No automatic OS/tools/container installs, architecture emulation or SQL Edge substitute. Use operator-provisioned x64 SQL for Arm64 client. Test the built CLI/libraries only; do not require package metadata, installation or package execution from later tasks. Task041 owns distribution-platform checks after task040.
 
 ## Out of scope
 
@@ -48,14 +48,14 @@ Apply SECURITY threat controls before any risky operation. Synthetic fixtures on
 
 ## Implementation guidance
 
-No automatic OS/tools/container installs, architecture emulation or SQL Edge substitute. Use operator-provisioned x64 SQL for Arm64 client. Track vendor-supported .NET OS versions, SQL editions and native dependencies. Unsupported or untested required platform blocks release claim until owner resolves scope or supplies environment.
+No automatic OS/tools/container installs, architecture emulation or SQL Edge substitute. Use operator-provisioned x64 SQL for Arm64 client. Test the built CLI/libraries only; do not require package metadata, installation or package execution from later tasks. Task041 owns distribution-platform checks after task040. Track vendor-supported .NET OS versions, SQL editions and native dependencies. Unsupported or untested required platform blocks release claim until owner resolves scope or supplies environment.
 
 Use only the deliverable files listed below and narrowly necessary companion immutable models/fixtures. If this becomes more than one independently reviewable feature or requires a new dependency/architectural exception, split/specify it before implementation. No speculative skeletons for subsequent tasks.
 
 ## Required tests
 
 - [ ] **T038.EngineCells**: supported SQL2022/2025 and compatibility160/170 combinations execute same integrity suite.
-- [ ] **T038.ClientCells**: target OS/CPU/auth/TLS/SMO/RuntimeAsync/package operations work under pinned dependencies.
+- [ ] **T038.ClientCells**: the built CLI and reusable libraries work across target OS/CPU/auth/TLS/SMO/RuntimeAsync cells under pinned dependencies; package installation/execution belongs to task041 after task040.
 - [ ] **T038.MissingInfrastructure**: unavailable macOS/Linux/remote x64/auth cells remain unverified and prevent broad support claim.
 
 Place tests under namespace `SyntheticDb.Tests.T038` (or matching IntegrationTests/CliTests namespace) so the focused command is executable. For properties, retain failing seeds; for SQL semantics, run both engines. Each regression has concrete input and expected output/refusal as stated above.
@@ -63,7 +63,7 @@ Place tests under namespace `SyntheticDb.Tests.T038` (or matching IntegrationTes
 ## Acceptance criteria
 
 - [ ] supported SQL2022/2025 and compatibility160/170 combinations execute same integrity suite; record the observed evidence.
-- [ ] target OS/CPU/auth/TLS/SMO/RuntimeAsync/package operations work under pinned dependencies; record the observed evidence.
+- [ ] the built CLI and reusable libraries work across target OS/CPU/auth/TLS/SMO/RuntimeAsync cells under pinned dependencies; package installation/execution belongs to task041 after task040; record the observed evidence.
 - [ ] unavailable macOS/Linux/remote x64/auth cells remain unverified and prevent broad support claim; record the observed evidence.
 
 ## Definition of done
