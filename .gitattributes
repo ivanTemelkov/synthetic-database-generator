@@ -1,0 +1,2 @@
+# Keep text files in Windows format in every checkout.
+* text=auto eol=crlf
